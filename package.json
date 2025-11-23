@@ -1,0 +1,87 @@
+{
+  "name": "vsc-web-file",
+  "displayName": "Web File Viewer",
+  "description": "Open .web files as webviews with configurable URLs",
+  "version": "1.0.0",
+  "publisher": "houserqu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Houserqu/vsc-web-file"
+  },
+  "bugs": {
+    "url": "https://github.com/Houserqu/vsc-web-file/issues"
+  },
+  "homepage": "https://github.com/Houserqu/vsc-web-file#readme",
+  "license": "MIT",
+  "keywords": [
+    "web",
+    "browser",
+    "viewer",
+    "iframe",
+    "url",
+    "embedded"
+  ],
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "webFileViewer.webFile",
+        "displayName": "Web File Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.web"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "webFileViewer.editUrl",
+        "title": "Edit Web URL",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "webFileViewer.refresh",
+        "title": "Refresh Page",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "webFileViewer.refresh",
+          "when": "activeCustomEditorId == webFileViewer.webFile",
+          "group": "navigation@1"
+        },
+        {
+          "command": "webFileViewer.editUrl",
+          "when": "activeCustomEditorId == webFileViewer.webFile",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.40.0",
+    "typescript": "^5.1.3"
+  }
+}
