@@ -2,7 +2,7 @@
   "name": "vsc-web-file",
   "displayName": "Web File Viewer",
   "description": "Open .web files as webviews with configurable URLs",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "houserqu",
   "repository": {
     "type": "git",
@@ -40,6 +40,17 @@
           }
         ],
         "priority": "default"
+      }
+    ],
+    "languages": [
+      {
+        "id": "web-file",
+        "extensions": [".web"],
+        "aliases": ["Web File"],
+        "icon": {
+          "light": "./assets/web-file-light.svg",
+          "dark": "./assets/web-file-dark.svg"
+        }
       }
     ],
     "commands": [
